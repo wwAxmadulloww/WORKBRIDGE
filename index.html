@@ -1,0 +1,804 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>WorkBridge UZ — Mehnat Platformasi</title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>:root{--bg:#060D14;--bg2:#0C1822;--bg3:#112030;--teal:#00E5B0;--teal2:#00B88A;--teal-glow:rgba(0,229,176,0.15);--teal-dim:rgba(0,229,176,0.08);--gold:#F0A500;--gold-dim:rgba(240,165,0,0.1);--blue:#3B8EEA;--blue-dim:rgba(59,142,234,0.1);--red:#FF4D6A;--white:#FFFFFF;--w70:rgba(255,255,255,0.70);--w45:rgba(255,255,255,0.45);--w25:rgba(255,255,255,0.25);--w12:rgba(255,255,255,0.12);--w07:rgba(255,255,255,0.07);--w04:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--white);font-family:var(--font);min-height:100vh}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);background:#080F18;padding:0 20px;position:sticky;top:0;z-index:100}
+.tab{padding:14px 20px;font-size:12px;font-weight:500;color:var(--w45);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:0.03em;white-space:nowrap}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+.tab:hover:not(.active){color:var(--w70)}
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(12px) scale(0.95)}}
+.lp-nav{display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:rgba(6,13,20,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:44px;z-index:50}
+.logo{font-size:18px;font-weight:700;letter-spacing:-0.5px}.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:28px}.nav-link{font-size:13px;color:var(--w45);cursor:pointer;transition:color .2s}.nav-link:hover{color:var(--white)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn-ghost{background:var(--w07);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:13px;color:var(--w70);cursor:pointer;font-family:var(--font);transition:all .2s}.btn-ghost:hover{border-color:var(--w25);color:var(--white)}
+.btn-teal{background:var(--teal);border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:600;color:var(--bg);cursor:pointer;font-family:var(--font);transition:all .2s}.btn-teal:hover{background:#00CCA0}
+.hero{min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 48px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,229,176,0.12) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 0%,transparent 80%)}
+.hero>*{position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--teal-dim);border:1px solid rgba(0,229,176,0.2);border-radius:100px;padding:6px 14px;margin-bottom:28px;font-size:12px;color:var(--teal);font-weight:500}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+.hero-h1{font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;max-width:700px}.hero-h1 .accent{color:var(--teal)}
+.hero-sub{font-size:16px;color:var(--w45);line-height:1.7;max-width:500px;margin:0 auto 36px}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-bottom:56px}
+.btn-hero-primary{background:var(--teal);color:var(--bg);border:none;border-radius:10px;padding:14px 28px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);display:flex;align-items:center;gap:8px;transition:all .2s;box-shadow:0 0 32px rgba(0,229,176,0.3)}.btn-hero-primary:hover{background:#00CCA0;box-shadow:0 0 48px rgba(0,229,176,0.4);transform:translateY(-1px)}
+.btn-hero-secondary{background:var(--w07);color:var(--w70);border:1px solid var(--border);border-radius:10px;padding:14px 28px;font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font);transition:all .2s}.btn-hero-secondary:hover{border-color:var(--w25);color:var(--white)}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:16px;background:var(--w04);overflow:hidden}
+.stat{padding:20px 32px;border-right:1px solid var(--border)}.stat:last-child{border-right:none}
+.stat-val{font-size:26px;font-weight:700;letter-spacing:-0.5px;font-family:var(--mono)}.stat-lbl{font-size:11px;color:var(--w45);margin-top:3px}
+.trust-strip{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 48px;display:flex;gap:32px;align-items:center}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--w45)}
+.trust-icon{width:18px;height:18px;border-radius:50%;background:var(--teal-dim);border:1px solid rgba(0,229,176,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px}
+.trust-sep{width:1px;height:16px;background:var(--border);flex-shrink:0}
+.section{padding:72px 48px}.section-eyebrow{font-size:11px;color:var(--teal);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:32px;font-weight:700;letter-spacing:-0.8px;margin-bottom:8px}.section-sub{font-size:15px;color:var(--w45);margin-bottom:48px}
+.steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:border-color .2s}.step-card:hover{border-color:rgba(0,229,176,0.3)}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--teal),transparent);opacity:0;transition:opacity .2s}.step-card:hover::before{opacity:1}
+.step-num{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:16px;opacity:0.7}.step-icon{font-size:28px;margin-bottom:14px}.step-title{font-size:14px;font-weight:600;margin-bottom:8px}.step-desc{font-size:12px;color:var(--w45);line-height:1.65}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .2s}.feat-card:hover{border-color:rgba(0,229,176,0.25);transform:translateY(-2px)}
+.feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.feat-icon.teal{background:var(--teal-dim);border:1px solid rgba(0,229,176,0.15)}.feat-icon.gold{background:var(--gold-dim);border:1px solid rgba(240,165,0,0.15)}.feat-icon.blue{background:var(--blue-dim);border:1px solid rgba(59,142,234,0.15)}
+.feat-title{font-size:14px;font-weight:600;margin-bottom:8px}.feat-desc{font-size:12px;color:var(--w45);line-height:1.65}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:all .2s}.price-card:hover{transform:translateY(-2px)}
+.price-card.featured{border-color:rgba(0,229,176,0.4);background:linear-gradient(180deg,rgba(0,229,176,0.06) 0%,var(--bg2) 100%)}
+.price-badge{position:absolute;top:16px;right:16px;background:var(--teal);color:var(--bg);font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:0.05em}
+.price-label{font-size:11px;color:var(--w45);margin-bottom:8px}.price-name{font-size:18px;font-weight:700;margin-bottom:20px}
+.price-val{font-size:36px;font-weight:700;letter-spacing:-1px;font-family:var(--mono)}.price-val span{font-size:14px;color:var(--w45);font-weight:400;font-family:var(--font)}
+.price-divider{height:1px;background:var(--border);margin:20px 0}
+.price-features{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}.pf{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--w70)}
+.pf-check{width:16px;height:16px;border-radius:50%;background:var(--teal-dim);border:1px solid rgba(0,229,176,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;color:var(--teal)}
+.cta-section{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);border-top:1px solid var(--border);padding:80px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(0,229,176,0.12),transparent 70%);pointer-events:none}
+.cta-title{font-size:40px;font-weight:700;letter-spacing:-1px;margin-bottom:16px;position:relative}.cta-sub{font-size:16px;color:var(--w45);margin-bottom:32px;position:relative}
+.job-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 108px)}
+.job-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:24px}.job-main{padding:28px}
+.filter-title{font-size:13px;font-weight:600;margin-bottom:16px}.filter-section{margin-bottom:24px}
+.filter-label{font-size:11px;color:var(--w45);font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:10px}
+.filter-check{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer;user-select:none}.filter-check:hover .filter-text{color:var(--white)}
+.checkbox{width:15px;height:15px;border:1.5px solid var(--w25);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;font-size:9px}
+.checkbox.checked{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:700}
+.filter-text{font-size:13px;color:var(--w70);transition:color .15s}.filter-count{font-size:11px;color:var(--w25);margin-left:auto}
+.search-bar{display:flex;gap:10px;margin-bottom:24px}
+.search-input{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--white);font-family:var(--font);outline:none;transition:border-color .2s}.search-input:focus{border-color:rgba(0,229,176,0.4)}.search-input::placeholder{color:var(--w25)}
+.search-select{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--w70);font-family:var(--font);outline:none;cursor:pointer}
+.job-meta-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.job-count{font-size:13px;color:var(--w45)}.job-sort{font-size:12px;color:var(--w45);background:var(--w07);border:1px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;font-family:var(--font)}
+.job-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:10px;transition:all .2s;cursor:pointer;display:flex;align-items:flex-start;gap:16px}.job-card:hover{border-color:rgba(0,229,176,0.25);background:var(--bg3)}
+.job-card.featured-job{border-color:rgba(0,229,176,0.2);background:linear-gradient(90deg,rgba(0,229,176,0.04),var(--bg2))}
+.job-logo{width:44px;height:44px;border-radius:10px;background:var(--w07);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.job-body{flex:1;min-width:0}.job-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.job-title{font-size:15px;font-weight:600}
+.match-pill{background:var(--teal-dim);border:1px solid rgba(0,229,176,0.2);color:var(--teal);font-size:12px;font-weight:600;font-family:var(--mono);padding:3px 10px;border-radius:100px;flex-shrink:0}
+.job-company{font-size:13px;color:var(--w45);margin-bottom:10px}.job-tags{display:flex;gap:6px;flex-wrap:wrap}
+.jtag{font-size:11px;color:var(--w45);background:var(--w07);border:1px solid var(--border);border-radius:6px;padding:3px 9px}
+.jtag.new{background:rgba(0,229,176,0.08);border-color:rgba(0,229,176,0.2);color:var(--teal)}.jtag.hot{background:rgba(240,165,0,0.08);border-color:rgba(240,165,0,0.2);color:var(--gold)}
+.salary{font-size:13px;font-weight:600;color:var(--white);white-space:nowrap;font-family:var(--mono)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:4px 10px;border-radius:100px}
+.chip-teal{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,229,176,0.2)}
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 44px)}
+.dash-sidebar{background:#080F17;border-right:1px solid var(--border);padding:20px 14px}
+.dash-logo{font-size:15px;font-weight:700;letter-spacing:-0.4px;color:var(--teal);margin-bottom:28px;padding:0 6px}
+.sidebar-section-label{font-size:10px;color:var(--w25);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:0 8px;margin-bottom:6px;margin-top:20px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13px;color:var(--w45);cursor:pointer;transition:all .15s;margin-bottom:2px;border:1px solid transparent}
+.sidebar-item:hover{background:var(--w07);color:var(--w70)}.sidebar-item.active{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,229,176,0.15)}
+.si-icon{font-size:16px}.si-badge{margin-left:auto;background:var(--teal);color:var(--bg);font-size:10px;font-weight:700;padding:1px 7px;border-radius:100px;font-family:var(--mono)}
+.dash-main{padding:28px;background:var(--bg);overflow-y:auto}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.dash-greeting{font-size:20px;font-weight:700;letter-spacing:-0.4px}.dash-greeting span{color:var(--teal)}
+.dash-date{font-size:12px;color:var(--w45);margin-top:3px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:border-color .2s}.kpi-card:hover{border-color:var(--w12)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.kpi-label{font-size:11px;color:var(--w45);font-weight:500}.kpi-icon{font-size:18px}
+.kpi-val{font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:4px;font-family:var(--mono)}.kpi-change{font-size:11px}
+.kpi-change.up{color:var(--teal)}.kpi-change.neutral{color:var(--w45)}
+.dash-grid{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-bottom:16px}
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px}
+.panel-title{font-size:14px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}.panel-more{font-size:12px;color:var(--teal);cursor:pointer;font-weight:400}
+.app-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}.app-row:last-child{border-bottom:none;padding-bottom:0}
+.app-logo{width:36px;height:36px;border-radius:8px;background:var(--w07);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.app-info{flex:1}.app-title{font-size:13px;font-weight:500}.app-sub{font-size:11px;color:var(--w45);margin-top:2px}
+.app-status{font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.status-review{background:rgba(240,165,0,0.1);color:var(--gold);border:1px solid rgba(240,165,0,0.2)}
+.status-interview{background:var(--teal-dim);color:var(--teal);border:1px solid rgba(0,229,176,0.2)}
+.status-sent{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(59,142,234,0.2)}
+.status-rejected{background:rgba(255,77,106,0.08);color:var(--red);border:1px solid rgba(255,77,106,0.2)}
+.skill-list{display:flex;flex-direction:column;gap:12px}
+.skill-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.skill-name{color:var(--w70)}.skill-score{color:var(--teal);font-family:var(--mono);font-weight:500}
+.skill-bar-bg{height:4px;background:var(--w07);border-radius:2px;overflow:hidden}.skill-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--teal2),var(--teal))}
+.profile-mini{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px;margin-bottom:14px}
+.profile-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--bg);flex-shrink:0}
+.profile-name{font-size:13px;font-weight:600}.profile-role{font-size:11px;color:var(--w45)}
+.comp-top{display:flex;justify-content:space-between;font-size:11px;color:var(--w45);margin-bottom:6px}
+.comp-bar{height:4px;background:var(--w07);border-radius:2px;overflow:hidden}.comp-fill{height:100%;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:2px;width:76%}
+.emp-header{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.emp-title{font-size:18px;font-weight:700;letter-spacing:-0.4px}.emp-sub{font-size:13px;color:var(--w45);margin-top:3px}
+.emp-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px 28px}
+.emp-kpi-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 18px;transition:all .2s}.emp-kpi-card:hover{border-color:var(--w12)}
+.emp-kpi-label{font-size:11px;color:var(--w45);margin-bottom:8px}.emp-kpi-val{font-size:24px;font-weight:700;letter-spacing:-0.5px;font-family:var(--mono)}.emp-kpi-note{font-size:11px;color:var(--teal);margin-top:3px}
+.candidates-section{padding:0 28px 28px}
+.cand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cand-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;transition:all .2s;cursor:pointer}.cand-card:hover{border-color:rgba(0,229,176,0.25);transform:translateY(-2px)}
+.cand-av{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--bg);margin-bottom:12px}
+.cand-name{font-size:14px;font-weight:600;margin-bottom:3px}.cand-role{font-size:12px;color:var(--w45);margin-bottom:14px}
+.cand-match{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cand-match-label{font-size:11px;color:var(--w45)}.cand-match-val{font-size:14px;font-weight:700;font-family:var(--mono);color:var(--teal)}
+.cand-match-bar{height:3px;background:var(--w07);border-radius:2px;overflow:hidden;margin-bottom:14px}.cand-match-fill{height:100%;background:linear-gradient(90deg,var(--teal2),var(--teal));border-radius:2px}
+.cand-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}.cand-tag{font-size:10px;color:var(--w45);background:var(--w07);border:1px solid var(--border);border-radius:5px;padding:2px 8px}
+.btn-invite{width:100%;background:var(--teal-dim);border:1px solid rgba(0,229,176,0.25);border-radius:8px;padding:9px;font-size:13px;font-weight:600;color:var(--teal);cursor:pointer;font-family:var(--font);transition:all .2s}.btn-invite:hover{background:rgba(0,229,176,0.15)}
+.ai-result-card{background:linear-gradient(135deg,rgba(0,229,176,0.06),var(--bg2));border:1px solid rgba(0,229,176,0.2);border-radius:20px;padding:28px;margin-bottom:16px}
+.ai-score-big{font-size:72px;font-weight:700;color:var(--teal);font-family:var(--mono);letter-spacing:-2px;line-height:1}
+.ai-score-label{font-size:13px;color:var(--w45);margin-top:6px;margin-bottom:24px}
+.ai-skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-skill{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px}
+.ai-skill-name{font-size:12px;color:var(--w70);margin-bottom:8px}.ai-skill-score{font-size:20px;font-weight:700;color:var(--white);font-family:var(--mono)}
+.ai-skill-bar{height:3px;background:var(--w07);border-radius:2px;margin-top:8px;overflow:hidden}.ai-skill-fill{height:100%;border-radius:2px}
+.answer-opt{padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;font-size:14px;color:var(--w70);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.answer-opt:hover{border-color:rgba(0,229,176,0.2);color:var(--white)}.answer-opt.selected{background:rgba(0,229,176,0.08);border-color:rgba(0,229,176,0.35);color:var(--white)}
+.answer-circle{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;transition:all .2s}
+.answer-opt.selected .answer-circle{background:var(--teal);border-color:var(--teal);color:var(--bg);font-weight:700}
+.progress-dots{display:flex;gap:6px;align-items:center}
+.pdot{width:8px;height:8px;border-radius:50%;transition:all .2s}.pdot.done{background:var(--teal)}.pdot.current{background:rgba(0,229,176,0.4);width:10px;height:10px}.pdot.todo{background:var(--w12)}
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;font-size:13px;font-weight:500;min-width:280px;backdrop-filter:blur(20px);animation:toastIn .25s ease;pointer-events:all;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.toast.success{background:rgba(0,229,176,0.12);border:1px solid rgba(0,229,176,0.25);color:var(--teal)}
+.toast.warning{background:rgba(240,165,0,0.12);border:1px solid rgba(240,165,0,0.25);color:var(--gold)}
+.toast.error{background:rgba(255,77,106,0.12);border:1px solid rgba(255,77,106,0.25);color:var(--red)}
+.toast.info{background:rgba(59,142,234,0.12);border:1px solid rgba(59,142,234,0.25);color:var(--blue)}
+.toast-icon{font-size:16px}.toast-msg{flex:1;color:var(--white)}
+.toast.hiding{animation:toastOut .25s ease forwards}
+</style>
+</head>
+<body>
+<div id="toast-container"></div>
+<div class="tabs" role="tablist">
+  <div class="tab active" onclick="showPage('landing',this)" role="tab">🏠 Landing page</div>
+  <div class="tab" onclick="showPage('jobs',this)" role="tab">🔍 Ish qidirish</div>
+  <div class="tab" onclick="showPage('dashboard',this)" role="tab">📊 Ishchi dashboard</div>
+  <div class="tab" onclick="showPage('employer',this)" role="tab">🏢 Ish beruvchi</div>
+  <div class="tab" onclick="showPage('ai',this)" role="tab">🤖 AI Skill test</div>
+</div>
+
+<!-- LANDING -->
+<div id="page-landing" class="page active">
+  <nav class="lp-nav">
+    <div class="logo">Work<span>Bridge</span></div>
+    <div class="nav-links">
+      <span class="nav-link">Ish topish</span>
+      <span class="nav-link">Ish beruvchilar</span>
+      <span class="nav-link">Qanday ishlaydi</span>
+      <span class="nav-link">Narxlar</span>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="showToast('Kirish sahifasi tez orada!','info')">Kirish</button>
+      <button class="btn-teal" onclick="showToast('Ro\'yxatdan o\'tdingiz! Xush kelibsiz 🎉','success')">Boshlash →</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-badge"><div class="badge-dot"></div> O'rta Osiyoning #1 mehnat platformasi</div>
+    <h1 class="hero-h1">Xavfsiz ishlash —<br><span class="accent">vositachisiz</span></h1>
+    <p class="hero-sub">Koreya, BAA, Germaniya va boshqa mamlakatlardagi ish beruvchilar bilan bevosita aloqa. AI sizni 8 daqiqada eng mos o'ringa yo'naltiradi.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-primary" onclick="showToast('Ro\'yxatdan o\'tdingiz! Xush kelibsiz 🎉','success')">⚡ Ish topish — bepul</button>
+      <button class="btn-hero-secondary" onclick="showToast('Ish beruvchi portali ochilmoqda...','info')">Ish beruvchi sifatida →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val" style="color:var(--teal)">3.5M+</div><div class="stat-lbl">Yillik migrantlar</div></div>
+      <div class="stat"><div class="stat-val">47+</div><div class="stat-lbl">Mamlakat</div></div>
+      <div class="stat"><div class="stat-val">$0</div><div class="stat-lbl">Vositachi to'lovi</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--teal)">8 min</div><div class="stat-lbl">AI baholash</div></div>
+    </div>
+  </section>
+  <div class="trust-strip">
+    <div class="trust-item"><div class="trust-icon">✓</div> Mehnat vazirligi hamkor</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🔒</div> Escrow to'lov himoyasi</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">🛡</div> Fraud detection AI</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">💬</div> 5 tilda real-time tarjima</div>
+    <div class="trust-sep"></div>
+    <div class="trust-item"><div class="trust-icon">📄</div> Raqamli kontrakt</div>
+  </div>
+  <section class="section">
+    <div class="section-eyebrow">Qanday ishlaydi</div>
+    <div class="section-title">4 qadam. 8 daqiqa.</div>
+    <div class="section-sub">Ro'yxatdan o'tishdan ish topishgacha — hammasi platformada</div>
+    <div class="steps-row">
+      <div class="step-card"><div class="step-num">01 —</div><div class="step-icon">👤</div><div class="step-title">Profil yaratish</div><div class="step-desc">Ism, kasb, tajriba va sertifikatlarni kiritasiz. 3 daqiqa.</div></div>
+      <div class="step-card"><div class="step-num">02 —</div><div class="step-icon">🤖</div><div class="step-title">AI Skill Test</div><div class="step-desc">Video va test orqali 8 daqiqada ko'nikmalar baholanadi. Natija: Skill Badge.</div></div>
+      <div class="step-card"><div class="step-num">03 —</div><div class="step-icon">🎯</div><div class="step-title">Match va ariza</div><div class="step-desc">AI sizga eng mos ish o'rinlarini tavsiya qiladi. Bir tugma — ariza yuborildi.</div></div>
+      <div class="step-card"><div class="step-num">04 —</div><div class="step-icon">✍️</div><div class="step-title">Kontrakt va to'lov</div><div class="step-desc">Raqamli imzo, escrow himoyasi. Pul faqat siz ishga kelganda chiqariladi.</div></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-eyebrow">AI Texnologiya</div>
+    <div class="section-title">Haqiqiy AI — ko'rinma emas</div>
+    <div class="section-sub">Har bir funksiya muammoni hal qilish uchun yaratilgan</div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon teal">🧠</div><div class="feat-title">Skill Assessment AI</div><div class="feat-desc">Video intervyu + 12 ta test. 94% aniqliq bilan ko'nikmalar baholanadi. Ish beruvchiga ishonchli "Verified Badge" taqdim etiladi.</div></div>
+      <div class="feat-card"><div class="feat-icon gold">🛡</div><div class="feat-title">Fraud Detection</div><div class="feat-desc">200+ signal bo'yicha soxta ish takliflari real vaqtda bloklanadi. Har bir kompaniya tekshirilgan va sertifikatlangan.</div></div>
+      <div class="feat-card"><div class="feat-icon blue">💬</div><div class="feat-title">Real-time Tarjima</div><div class="feat-desc">O'zbek tilida yozing — koreys, arab, polyak, nemis tiliga avtomatik tarjima. Til to'sig'i butunlay yo'qoladi.</div></div>
+      <div class="feat-card"><div class="feat-icon teal">🎯</div><div class="feat-title">Match Scoring</div><div class="feat-desc">47 parametr bo'yicha ishchi + ish o'rni juftlashuvi. Foiz ko'rsatkichi bilan aniq mos kelish darajasi ko'rsatiladi.</div></div>
+      <div class="feat-card"><div class="feat-icon gold">📄</div><div class="feat-title">Kontrakt Analiz</div><div class="feat-desc">Mehnat shartnomalarini O'zbek qonunchiligiga va xalqaro standartlarga muvofiqligini AI tekshiradi.</div></div>
+      <div class="feat-card"><div class="feat-icon blue">📈</div><div class="feat-title">Salary Benchmark</div><div class="feat-desc">Har kasb va mamlakat bo'yicha real vaqtda ish haqi tahlili. Adolatli ish haqi taklifi uchun aniq ma'lumot.</div></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="section-eyebrow">Narxlar</div>
+    <div class="section-title">Oddiy va shaffof narxlar</div>
+    <div class="section-sub">Birinchi oy bepul. Kredit kartasi shart emas.</div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-label">Ishchi uchun</div><div class="price-name">Starter</div>
+        <div class="price-val">Bepul <span>/ har doim</span></div>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="pf"><div class="pf-check">✓</div>Profil yaratish</div>
+          <div class="pf"><div class="pf-check">✓</div>Ish qidirish</div>
+          <div class="pf"><div class="pf-check">✓</div>5 ta ariza/oy</div>
+          <div class="pf"><div class="pf-check">✓</div>Basic chat</div>
+        </div>
+        <button class="btn-ghost" style="width:100%;padding:12px;border-radius:10px;font-size:14px" onclick="showToast('Starter rejim tanlandi!','success')">Boshlash</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">MASHHUR</div>
+        <div class="price-label">Ishchi uchun</div><div class="price-name">Premium</div>
+        <div class="price-val">$29 <span>/ oy</span></div>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="pf"><div class="pf-check" style="background:var(--teal);border-color:var(--teal);color:var(--bg)">✓</div>AI Skill Badge</div>
+          <div class="pf"><div class="pf-check" style="background:var(--teal);border-color:var(--teal);color:var(--bg)">✓</div>Cheksiz ariza</div>
+          <div class="pf"><div class="pf-check" style="background:var(--teal);border-color:var(--teal);color:var(--bg)">✓</div>Prioritet ko'rinish</div>
+          <div class="pf"><div class="pf-check" style="background:var(--teal);border-color:var(--teal);color:var(--bg)">✓</div>AI tarjima chat</div>
+          <div class="pf"><div class="pf-check" style="background:var(--teal);border-color:var(--teal);color:var(--bg)">✓</div>Kontrakt analiz</div>
+        </div>
+        <button class="btn-teal" style="width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:700" onclick="showToast('Premium sinov davri boshlandi! 30 kun bepul 🚀','success')">Sinab ko'rish →</button>
+      </div>
+      <div class="price-card">
+        <div class="price-label">Ish beruvchi uchun</div><div class="price-name">Business</div>
+        <div class="price-val">$299 <span>/ oy</span></div>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="pf"><div class="pf-check">✓</div>Cheksiz vakansiya</div>
+          <div class="pf"><div class="pf-check">✓</div>AI kandidat filter</div>
+          <div class="pf"><div class="pf-check">✓</div>Match scoring</div>
+          <div class="pf"><div class="pf-check">✓</div>Escrow to'lov</div>
+          <div class="pf"><div class="pf-check">✓</div>Analytics dashboard</div>
+        </div>
+        <button class="btn-ghost" style="width:100%;padding:12px;border-radius:10px;font-size:14px" onclick="showToast('Demo so\'rovi qabul qilindi!','info')">Demo so'rash</button>
+      </div>
+    </div>
+  </section>
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="cta-title">Vositachisiz ishlashni<br><span style="color:var(--teal)">hoziroq boshlang</span></div>
+    <div class="cta-sub">3.5 million kishi har yili aldov xavfida. WorkBridge bu muammoni hal qiladi.</div>
+    <div style="display:flex;gap:12px;justify-content:center;position:relative">
+      <button class="btn-hero-primary" onclick="showToast('Ro\'yxatdan o\'tdingiz! Xush kelibsiz 🎉','success')">⚡ Bepul ro'yxatdan o'tish</button>
+      <button class="btn-hero-secondary" onclick="showToast('Demo rejim ochilmoqda...','info')">Demo ko'rish</button>
+    </div>
+  </section>
+</div>
+<!-- JOBS PAGE -->
+<div id="page-jobs" class="page">
+  <nav class="lp-nav" style="top:44px">
+    <div class="logo">Work<span>Bridge</span></div>
+    <div class="nav-links">
+      <span class="nav-link">Dashboard</span>
+      <span class="nav-link" style="color:var(--teal)">Ish qidirish</span>
+      <span class="nav-link">Mening arizalarim</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="font-size:13px;color:var(--w45)">Jahongir Y.</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bg)">J</div>
+    </div>
+  </nav>
+  <div class="job-layout">
+    <div class="job-sidebar">
+      <div class="filter-title">Filtrlar</div>
+      <div class="filter-section">
+        <div class="filter-label">Mamlakat</div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox checked">✓</div><span class="filter-text">Koreya</span><span class="filter-count">1,240</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox checked">✓</div><span class="filter-text">BAA / Dubai</span><span class="filter-count">890</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">Germaniya</span><span class="filter-count">420</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">Polsha</span><span class="filter-count">315</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">Turkiya</span><span class="filter-count">280</span></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Soha</div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox checked">✓</div><span class="filter-text">Qurilish</span><span class="filter-count">640</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">Ishlab chiqarish</span><span class="filter-count">510</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">Qishloq xo'jaligi</span><span class="filter-count">290</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">IT / Texnologiya</span><span class="filter-count">180</span></div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Ish haqi ($/oy)</div>
+        <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--teal);margin-bottom:6px;font-family:var(--mono)"><span>$800</span><span>$3,000</span></div>
+          <div style="height:3px;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:2px"></div>
+        </div>
+      </div>
+      <div class="filter-section">
+        <div class="filter-label">Tajriba</div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox checked">✓</div><span class="filter-text">Tajribasiz</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox checked">✓</div><span class="filter-text">1–3 yil</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">3–5 yil</span></div>
+        <div class="filter-check" onclick="toggleCheckbox(this)"><div class="checkbox"></div><span class="filter-text">5+ yil</span></div>
+      </div>
+      <button class="btn-teal" style="width:100%;padding:10px;border-radius:8px;font-size:13px" onclick="showToast('2,145 ta natija topildi ✓','success')">Filtrlash</button>
+    </div>
+    <div class="job-main">
+      <div class="search-bar">
+        <input class="search-input" placeholder="Kasb, kompaniya yoki kalit so'z..." style="flex:2" id="jobSearch">
+        <select class="search-select"><option>Barcha mamlakatlar</option><option>Koreya</option><option>BAA</option><option>Germaniya</option></select>
+        <button class="btn-teal" style="padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap" onclick="doSearch()">🔍 Qidirish</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+        <span class="chip chip-teal">✓ Koreya</span>
+        <span class="chip chip-teal">✓ BAA</span>
+        <span class="chip chip-teal">✓ Qurilish</span>
+        <span class="chip chip-teal">✓ Tajribasiz</span>
+        <span style="font-size:12px;color:var(--teal);cursor:pointer;padding:4px 8px" onclick="showToast('Barcha filtrlar tozalandi','warning')">Barchasini tozalash ×</span>
+      </div>
+      <div class="job-meta-bar">
+        <div class="job-count">2,145 ta ish o'rni topildi · <span style="color:var(--teal)">94 tasi sizga mos</span></div>
+        <select class="job-sort"><option>Moslik bo'yicha</option><option>Yangilik bo'yicha</option><option>Ish haqi bo'yicha</option></select>
+      </div>
+      <div class="job-card featured-job" onclick="showToast('Samsung SDI — ariza yuborildi! ✓','success')">
+        <div class="job-logo" style="color:var(--teal);border-color:rgba(0,229,176,0.2)">삼성</div>
+        <div class="job-body">
+          <div class="job-top-row"><div class="job-title">Ishlab chiqarish operatori</div><div class="match-pill">97% mos</div></div>
+          <div class="job-company">Samsung SDI · Gyeonggi-do, Koreya Respublikasi</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="job-tags"><span class="jtag">EPS visa yordam</span><span class="jtag">Yashash joyi</span><span class="jtag">Tajribasiz</span><span class="jtag new">🟢 Tezkor qabul</span><span class="jtag hot">🔥 Mashhur</span></div>
+            <div class="salary" style="color:var(--teal)">$1,800/oy</div>
+          </div>
+        </div>
+      </div>
+      <div class="job-card" onclick="showToast('Al-Futtaim — ariza yuborildi! ✓','success')">
+        <div class="job-logo" style="color:var(--gold);background:rgba(240,165,0,0.08);border-color:rgba(240,165,0,0.2)">AF</div>
+        <div class="job-body">
+          <div class="job-top-row"><div class="job-title">Qurilish ustasi (Senior)</div><div class="match-pill" style="background:rgba(240,165,0,0.08);border-color:rgba(240,165,0,0.2);color:var(--gold)">89% mos</div></div>
+          <div class="job-company">Al-Futtaim Construction · Dubai, BAA</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="job-tags"><span class="jtag">3 yil tajriba</span><span class="jtag">Ovqat beriladi</span><span class="jtag">Tibbiy sug'urta</span><span class="jtag new">✨ Yangi</span></div>
+            <div class="salary">$1,400/oy</div>
+          </div>
+        </div>
+      </div>
+      <div class="job-card" onclick="showToast('BayWa AG — ariza yuborildi! ✓','success')">
+        <div class="job-logo" style="color:var(--blue);background:rgba(59,142,234,0.08);border-color:rgba(59,142,234,0.2)">BY</div>
+        <div class="job-body">
+          <div class="job-top-row"><div class="job-title">Agrar ishchi — Mavsumiy</div><div class="match-pill" style="background:rgba(59,142,234,0.08);border-color:rgba(59,142,234,0.2);color:var(--blue)">84% mos</div></div>
+          <div class="job-company">BayWa AG · Bayern viloyati, Germaniya</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="job-tags"><span class="jtag">6 oy</span><span class="jtag">Visa yordam</span><span class="jtag">Tajriba shart emas</span></div>
+            <div class="salary">$2,100/oy</div>
+          </div>
+        </div>
+      </div>
+      <div class="job-card" onclick="showToast('LG Electronics — ariza yuborildi! ✓','success')">
+        <div class="job-logo" style="color:var(--w45)">LG</div>
+        <div class="job-body">
+          <div class="job-top-row"><div class="job-title">Elektr montajchi</div><div class="match-pill">81% mos</div></div>
+          <div class="job-company">LG Electronics · Incheon, Koreya</div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="job-tags"><span class="jtag">2 yil tajriba</span><span class="jtag">EPS</span><span class="jtag">Bonus tizimi</span></div>
+            <div class="salary">$1,950/oy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <div class="dash-layout">
+    <div class="dash-sidebar">
+      <div class="dash-logo">WorkBridge</div>
+      <div class="sidebar-section-label">Asosiy</div>
+      <div class="sidebar-item active" onclick="sidebarClick(this)"><span class="si-icon">⬛</span> Dashboard</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">🔍</span> Ish qidirish</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">📋</span> Arizalarim <span class="si-badge">3</span></div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">💬</span> Xabarlar <span class="si-badge" style="background:var(--blue)">7</span></div>
+      <div class="sidebar-section-label">Profil</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">👤</span> Mening profilim</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">🧠</span> Skill Badgelar</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">📄</span> Kontraktlar</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">💳</span> To'lovlar</div>
+      <div class="sidebar-section-label">Boshqa</div>
+      <div class="sidebar-item" onclick="sidebarClick(this)"><span class="si-icon">⚙️</span> Sozlamalar</div>
+      <div class="sidebar-item" style="color:var(--red)" onclick="showToast('Chiqish amalga oshirildi','error')"><span class="si-icon">🚪</span> Chiqish</div>
+    </div>
+    <div class="dash-main">
+      <div class="dash-header">
+        <div>
+          <div class="dash-greeting">Salom, <span>Jahongir!</span> 👋</div>
+          <div class="dash-date">Dushanba, 18-may 2026 · Farg'ona viloyati</div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-ghost" style="font-size:12px;padding:8px 14px" onclick="showToast('3 ta yangi bildirishnoma bor','info')">🔔 Bildirishnomalar</button>
+          <button class="btn-teal" style="font-size:12px;padding:8px 16px" onclick="showToast('Ariza yuborish sahifasi ochilmoqda...','info')">+ Yangi ariza</button>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-top"><div class="kpi-label">Yuborilgan arizalar</div><div class="kpi-icon">📤</div></div>
+          <div class="kpi-val">12</div><div class="kpi-change up">↑ +3 bu hafta</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><div class="kpi-label">Intervyu kutilmoqda</div><div class="kpi-icon" style="color:var(--gold)">🎙</div></div>
+          <div class="kpi-val" style="color:var(--gold)">3</div><div class="kpi-change up" style="color:var(--gold)">↑ +2 yangi</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><div class="kpi-label">Profil ko'rishlar</div><div class="kpi-icon" style="color:var(--blue)">👁</div></div>
+          <div class="kpi-val" style="color:var(--blue)">847</div><div class="kpi-change up" style="color:var(--blue)">↑ +124 bu hafta</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><div class="kpi-label">Skill score</div><div class="kpi-icon" style="color:var(--teal)">🧠</div></div>
+          <div class="kpi-val" style="color:var(--teal)">94%</div><div class="kpi-change neutral">Top 8% ichida</div>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-title">Faol arizalar <span class="panel-more" onclick="showToast('Barcha arizalar sahifasi ochilmoqda...','info')">Barchasini ko'rish →</span></div>
+          <div class="app-row">
+            <div class="app-logo" style="color:var(--teal)">삼성</div>
+            <div class="app-info"><div class="app-title">Ishlab chiqarish operatori</div><div class="app-sub">Samsung SDI · Koreya · 2 kun oldin</div></div>
+            <div class="app-status status-interview">Intervyu</div>
+          </div>
+          <div class="app-row">
+            <div class="app-logo" style="color:var(--gold)">AF</div>
+            <div class="app-info"><div class="app-title">Qurilish ustasi</div><div class="app-sub">Al-Futtaim · Dubai · 5 kun oldin</div></div>
+            <div class="app-status status-review">Ko'rib chiqilmoqda</div>
+          </div>
+          <div class="app-row">
+            <div class="app-logo" style="color:var(--blue)">BY</div>
+            <div class="app-info"><div class="app-title">Agrar ishchi</div><div class="app-sub">BayWa AG · Germaniya · 1 hafta oldin</div></div>
+            <div class="app-status status-sent">Yuborildi</div>
+          </div>
+          <div class="app-row">
+            <div class="app-logo">LG</div>
+            <div class="app-info"><div class="app-title">Elektr montajchi</div><div class="app-sub">LG Electronics · Koreya · 2 hafta oldin</div></div>
+            <div class="app-status status-rejected">Rad etildi</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="panel">
+            <div class="profile-mini">
+              <div class="profile-av">J</div>
+              <div><div class="profile-name">Jahongir Yusupov</div><div class="profile-role">Qurilish ustasi · Farg'ona</div></div>
+            </div>
+            <div class="comp-top"><span>Profil to'liqligi</span><span style="color:var(--teal);font-family:var(--mono);font-weight:500">76%</span></div>
+            <div class="comp-bar"><div class="comp-fill"></div></div>
+            <div style="margin-top:10px;font-size:12px;color:var(--w45)">📸 Foto qo'shsangiz 100% bo'ladi</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Skill ko'rsatkichlar</div>
+            <div class="skill-list">
+              <div><div class="skill-top"><span class="skill-name">Qurilish ko'nikmalari</span><span class="skill-score">92</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+              <div><div class="skill-top"><span class="skill-name">Koreys tili (A2)</span><span class="skill-score" style="color:var(--gold)">61</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:61%;background:linear-gradient(90deg,#c07800,var(--gold))"></div></div></div>
+              <div><div class="skill-top"><span class="skill-name">Xavfsizlik sertifikati</span><span class="skill-score" style="color:var(--blue)">78</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%;background:linear-gradient(90deg,#1a5fa8,var(--blue))"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ EMPLOYER -->
+<div id="page-employer" class="page">
+  <nav class="lp-nav" style="top:44px">
+    <div class="logo">Work<span>Bridge</span> <span style="font-size:11px;color:var(--gold);background:rgba(240,165,0,0.1);border:1px solid rgba(240,165,0,0.2);border-radius:6px;padding:2px 8px;margin-left:8px;font-weight:600">Business</span></div>
+    <div class="nav-links">
+      <span class="nav-link">Dashboard</span>
+      <span class="nav-link" style="color:var(--teal)">Kandidatlar</span>
+      <span class="nav-link">Vakansiyalar</span>
+      <span class="nav-link">Analytics</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-teal" style="font-size:13px" onclick="showToast('Yangi vakansiya sahifasi ochilmoqda...','info')">+ Yangi vakansiya</button>
+    </div>
+  </nav>
+  <div class="emp-header">
+    <div>
+      <div class="emp-title">Al-Futtaim Group</div>
+      <div class="emp-sub">Dubai, BAA · 3 ta faol vakansiya · <span style="color:var(--teal)">✓ Tekshirilgan kompaniya</span></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-ghost" onclick="showToast('Hisobot yuklanmoqda...','info')">📊 Hisobot</button>
+      <button class="btn-teal" onclick="showToast('AI tavsiyalar tayyorlanmoqda 🤖','success')">🎯 AI Tavsiya</button>
+    </div>
+  </div>
+  <div class="emp-kpi">
+    <div class="emp-kpi-card"><div class="emp-kpi-label">Jami arizalar</div><div class="emp-kpi-val">248</div><div class="emp-kpi-note">↑ +32 bu hafta</div></div>
+    <div class="emp-kpi-card"><div class="emp-kpi-label">AI saralangan</div><div class="emp-kpi-val" style="color:var(--teal)">18</div><div class="emp-kpi-note" style="color:var(--teal)">Top mos kandidatlar</div></div>
+    <div class="emp-kpi-card"><div class="emp-kpi-label">Intervyu rejalashtirildi</div><div class="emp-kpi-val" style="color:var(--gold)">6</div><div class="emp-kpi-note" style="color:var(--gold)">Bugun 2 ta</div></div>
+    <div class="emp-kpi-card"><div class="emp-kpi-label">O'rtacha match score</div><div class="emp-kpi-val">76%</div><div class="emp-kpi-note">↑ Sifat oshmoqda</div></div>
+  </div>
+  <div class="candidates-section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div style="font-size:15px;font-weight:600">AI tavsiya etgan kandidatlar <span style="font-size:12px;color:var(--w45);font-weight:400">· "Qurilish ustasi" vakansiyasi uchun</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-ghost" style="font-size:12px;padding:7px 12px" onclick="showToast('Filtr paneli ochilmoqda...','info')">Filtr</button>
+        <select class="job-sort" style="font-size:12px"><option>Match bo'yicha</option><option>Yosh bo'yicha</option><option>Tajriba bo'yicha</option></select>
+      </div>
+    </div>
+    <div class="cand-grid">
+      <div class="cand-card">
+        <div class="cand-av" style="background:linear-gradient(135deg,var(--teal),var(--teal2))">J</div>
+        <div class="cand-name">Jahongir Yusupov</div>
+        <div class="cand-role">Qurilish ustasi · Farg'ona · 4 yil</div>
+        <div class="cand-match"><span class="cand-match-label">AI Match Score</span><span class="cand-match-val">97%</span></div>
+        <div class="cand-match-bar"><div class="cand-match-fill" style="width:97%"></div></div>
+        <div class="cand-tags"><span class="cand-tag">✓ Verified</span><span class="cand-tag">Koreys A2</span><span class="cand-tag">EPS sertifikat</span></div>
+        <button class="btn-invite" onclick="showToast('Jahongirga intervyu taklifi yuborildi! ✓','success')">Intervyuga taklif →</button>
+      </div>
+      <div class="cand-card">
+        <div class="cand-av" style="background:linear-gradient(135deg,var(--blue),#1a5fa8)">A</div>
+        <div class="cand-name">Abdulloh Karimov</div>
+        <div class="cand-role">Qurilish muhandisi · Toshkent · 6 yil</div>
+        <div class="cand-match"><span class="cand-match-label">AI Match Score</span><span class="cand-match-val" style="color:var(--blue)">91%</span></div>
+        <div class="cand-match-bar"><div class="cand-match-fill" style="width:91%;background:linear-gradient(90deg,#1a5fa8,var(--blue))"></div></div>
+        <div class="cand-tags"><span class="cand-tag">✓ Verified</span><span class="cand-tag">Arab tili B1</span><span class="cand-tag">AutoCAD</span></div>
+        <button class="btn-invite" onclick="showToast('Abdullohga intervyu taklifi yuborildi! ✓','success')">Intervyuga taklif →</button>
+      </div>
+      <div class="cand-card">
+        <div class="cand-av" style="background:linear-gradient(135deg,var(--gold),#c07800)">S</div>
+        <div class="cand-name">Sanjar Rahimov</div>
+        <div class="cand-role">Usta · Samarqand · 3 yil</div>
+        <div class="cand-match"><span class="cand-match-label">AI Match Score</span><span class="cand-match-val" style="color:var(--gold)">86%</span></div>
+        <div class="cand-match-bar"><div class="cand-match-fill" style="width:86%;background:linear-gradient(90deg,#c07800,var(--gold))"></div></div>
+        <div class="cand-tags"><span class="cand-tag">✓ Verified</span><span class="cand-tag">Ingliz tili A1</span><span class="cand-tag">Kran operatori</span></div>
+        <button class="btn-invite" onclick="showToast('Sanjarga intervyu taklifi yuborildi! ✓','success')">Intervyuga taklif →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ AI SKILL TEST -->
+<div id="page-ai" class="page">
+  <nav class="lp-nav" style="top:44px">
+    <div class="logo">Work<span>Bridge</span></div>
+    <div style="font-size:13px;color:var(--w45)">AI Skill Assessment · Jahongir Yusupov</div>
+    <div style="font-size:13px;color:var(--teal);font-family:var(--mono);font-weight:500" id="countdown-display">⏱ 4:32 qoldi</div>
+  </nav>
+  <div style="padding:28px">
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;max-width:1100px;margin:0 auto">
+      <!-- LEFT: Quiz -->
+      <div>
+        <!-- Progress Steps -->
+        <div style="display:flex;gap:0;margin-bottom:24px;background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+          <div style="flex:1;padding:14px;text-align:center;background:var(--teal-dim);border-right:1px solid var(--border)">
+            <div style="font-size:10px;color:var(--teal);font-weight:600;letter-spacing:0.06em;margin-bottom:3px">BOSQICH 1</div>
+            <div style="font-size:13px;font-weight:600">✓ Profil</div>
+          </div>
+          <div style="flex:1;padding:14px;text-align:center;background:var(--teal-dim);border-right:1px solid var(--border)">
+            <div style="font-size:10px;color:var(--teal);font-weight:600;letter-spacing:0.06em;margin-bottom:3px">BOSQICH 2</div>
+            <div style="font-size:13px;font-weight:600">✓ Video</div>
+          </div>
+          <div style="flex:1;padding:14px;text-align:center;background:rgba(0,229,176,0.12);border-right:1px solid var(--border);border-top:2px solid var(--teal)">
+            <div style="font-size:10px;color:var(--teal);font-weight:600;letter-spacing:0.06em;margin-bottom:3px">BOSQICH 3</div>
+            <div style="font-size:13px;font-weight:600;color:var(--teal)">Test ← Hozir</div>
+          </div>
+          <div style="flex:1;padding:14px;text-align:center;opacity:0.4">
+            <div style="font-size:10px;color:var(--w45);font-weight:600;letter-spacing:0.06em;margin-bottom:3px">BOSQICH 4</div>
+            <div style="font-size:13px;font-weight:600">Natija</div>
+          </div>
+        </div>
+        <!-- Question Card -->
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px">
+          <div style="font-size:11px;color:var(--w45);margin-bottom:8px;font-family:var(--mono);letter-spacing:0.04em" id="q-counter">SAVOL 1 / 12</div>
+          <div style="font-size:18px;font-weight:600;line-height:1.55;margin-bottom:24px;color:var(--white)" id="q-text">Savol yuklanmoqda...</div>
+          <div style="display:flex;flex-direction:column;gap:10px" id="q-options"></div>
+        </div>
+        <!-- Navigation -->
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <button class="btn-ghost" id="btn-prev" onclick="prevQuestion()" style="padding:10px 20px">← Oldingi</button>
+          <div class="progress-dots" id="progress-dots"></div>
+          <button class="btn-teal" id="btn-next" onclick="nextQuestion()" style="padding:10px 22px">Keyingi →</button>
+        </div>
+      </div>
+      <!-- RIGHT: AI Sidebar -->
+      <div>
+        <div class="ai-result-card">
+          <div style="font-size:11px;color:var(--teal);font-weight:600;letter-spacing:0.06em;margin-bottom:14px">AI BAHOLASH NATIJASI</div>
+          <div class="ai-score-big" id="live-score">94<span style="font-size:32px;color:var(--w45);font-weight:400">%</span></div>
+          <div class="ai-score-label">Umumiy skill score · Top 8% ichida</div>
+          <div class="ai-skills-grid">
+            <div class="ai-skill"><div class="ai-skill-name">Qurilish</div><div class="ai-skill-score" style="color:var(--teal)">97</div><div class="ai-skill-bar"><div class="ai-skill-fill" style="width:97%;background:linear-gradient(90deg,var(--teal2),var(--teal))"></div></div></div>
+            <div class="ai-skill"><div class="ai-skill-name">Xavfsizlik</div><div class="ai-skill-score" style="color:var(--teal)">91</div><div class="ai-skill-bar"><div class="ai-skill-fill" style="width:91%;background:linear-gradient(90deg,var(--teal2),var(--teal))"></div></div></div>
+            <div class="ai-skill"><div class="ai-skill-name">Koreys tili</div><div class="ai-skill-score" style="color:var(--gold)">61</div><div class="ai-skill-bar"><div class="ai-skill-fill" style="width:61%;background:linear-gradient(90deg,#c07800,var(--gold))"></div></div></div>
+            <div class="ai-skill"><div class="ai-skill-name">Jamoaviy ish</div><div class="ai-skill-score" style="color:var(--blue)">88</div><div class="ai-skill-bar"><div class="ai-skill-fill" style="width:88%;background:linear-gradient(90deg,#1a5fa8,var(--blue))"></div></div></div>
+          </div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px">
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px">🎯 Skill Badge</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <div style="background:var(--teal-dim);border:1px solid rgba(0,229,176,0.25);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--teal);font-weight:500">✓ Qurilish Pro</div>
+            <div style="background:var(--teal-dim);border:1px solid rgba(0,229,176,0.25);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--teal);font-weight:500">✓ EPS Ready</div>
+            <div style="background:var(--gold-dim);border:1px solid rgba(240,165,0,0.25);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--gold);font-weight:500">🔶 Til B2 kerak</div>
+          </div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px">
+          <div style="font-size:13px;font-weight:600;margin-bottom:10px">💡 AI Tavsiya</div>
+          <div style="font-size:13px;color:var(--w45);line-height:1.7">Koreya EPS imtihoniga tayyorgarlik ko'ring. Koreys A2 → B1 bo'lsa, match score <span style="color:var(--teal);font-weight:600">97% → 100%</span> ga chiqadi va Samsung SDI darhol qabul qiladi.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── 1. SPA NAVIGATION ────────────────────────────────────────────
+function showPage(id, tabEl) {
+  document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+  var page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  if (tabEl) {
+    tabEl.classList.add('active');
+  } else {
+    document.querySelectorAll('.tab').forEach(function(t) {
+      if (t.getAttribute('onclick') && t.getAttribute('onclick').indexOf("'" + id + "'") > -1)
+        t.classList.add('active');
+    });
+  }
+  window.scrollTo(0, 0);
+  if (id === 'ai') startCountdown();
+  else stopCountdown();
+}
+
+// ─── 2. CHECKBOX TOGGLE ───────────────────────────────────────────
+function toggleCheckbox(el) {
+  var cb = el.querySelector('.checkbox');
+  cb.classList.toggle('checked');
+  cb.textContent = cb.classList.contains('checked') ? '✓' : '';
+}
+
+// ─── 3. JOB SEARCH ────────────────────────────────────────────────
+function doSearch() {
+  var q = (document.getElementById('jobSearch').value || '').trim();
+  showToast(q ? '"' + q + '" bo\'yicha natijalar topildi ✓' : '2,145 ta natija topildi ✓', 'success');
+}
+
+// ─── 4. SIDEBAR ───────────────────────────────────────────────────
+function sidebarClick(el) {
+  document.querySelectorAll('.sidebar-item').forEach(function(i) { i.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// ─── 5. AI TEST ───────────────────────────────────────────────────
+var questions = [
+  { q: 'Qurilish maydonida xavfsizlik devori qurishda qaysi tartibda ish olib boriladi?', opts: ["Avval asos qo'yiladi, keyin g'isht teriladi", "Loyiha, asos, devor, qoplama ketma-ketlikda", "Qurilish materiallari keltiriladi va darhol ishlanadi", "Tartib muhim emas, har qanday ketma-ketlikda"], correct: 1 },
+  { q: 'Temir-beton konstruktsiyada beton mustahkamligi nimaga bog\'liq?', opts: ["Faqat sementga", "Suv-tsement nisbatiga va to'ldiruvchilarga", "Qurishning tezligiga", "Havoning haroratiga"], correct: 1 },
+  { q: 'Balandlikda ishlashda qanday xavfsizlik vositasi majburiy?', opts: ["Faqat kask", "Xavfsizlik kamari va kask", "Maxsus oyoq kiyimi", "Ko'zoynak"], correct: 1 },
+  { q: 'Elektr simlarni ulashda nimani birinchi bajaring?', opts: ["Simlarni tekshiramiz", "Tokni o'chirib, manbasini ulaymiz", "Izolenta o'raymiz", "Tayyor qurilmani sinaymiz"], correct: 1 },
+  { q: 'Qurilish maydonchasiga kirganingizda birinchi nimaga e\'tibor berasiz?', opts: ["Ish joyiga", "Xavfsizlik ko'rsatmalariga", "Asboblarga", "Boshqa ishchilarga"], correct: 1 },
+  { q: 'G\'isht terish jarayonida qolipning balandligi nima bilan tekshiriladi?', opts: ["Ko'z bilan", "Ruh (nivel) va shayba bilan", "Metall lineyka bilan", "Qo'l bilan"], correct: 1 },
+  { q: 'Yuk ko\'tarish mashinasi operatori qanday sertifikat talab qiladi?', opts: ["Oddiy haydovchilik guvohnomasi", "Maxsus kran operatori sertifikati", "Qurilish diplomi", "Hech narsa shart emas"], correct: 1 },
+  { q: 'Koreyada EPS tizimi nimani anglatadi?', opts: ["Elektr quvvat tizimi", "Xorijiy ishchi jalb qilish tizimi", "Mehnat himoyasi standartlari", "Ish haqi to'lov tizimi"], correct: 1 },
+  { q: 'Mehnat shartnomasida majburiy bo\'lgan bo\'lim qaysi?', opts: ["Korporativ qoidalar", "Ish haqi, vaqt va vazifalar", "Kiyinish qoidalari", "Kompaniya tarixi"], correct: 1 },
+  { q: 'Qurilishda "devor qalini" nima bilan o\'lchanadi?', opts: ["Qadam bilan", "Roulette yoki elektron o'lchagich bilan", "Ko'z bilan taxmin", "Eski g'isht bilan"], correct: 1 },
+  { q: 'Jamoada muammo yuz berganda qanday harakat qilasiz?', opts: ["Inkor etaman", "Menejerga xabar berib, echim topaman", "Jim turaman", "Boshqa ishga o'taman"], correct: 1 },
+  { q: 'Xorijda ishlashda til muammosi yuzaga kelsa nima qilasiz?', opts: ["Ishni tashlayman", "Tarjimon yoki platformadan yordam so'rayman", "Imo-ishora bilan tushuntiraman", "Boshqa ishchi qilsin"], correct: 1 }
+];
+
+var currentQ = 0;
+var userAnswers = new Array(12).fill(-1);
+
+function renderQuestion() {
+  var q = questions[currentQ];
+  var labels = ['A','B','C','D'];
+  document.getElementById('q-counter').textContent = 'SAVOL ' + (currentQ + 1) + ' / 12';
+  document.getElementById('q-text').textContent = q.q;
+  var optsDiv = document.getElementById('q-options');
+  optsDiv.innerHTML = '';
+  q.opts.forEach(function(opt, i) {
+    var div = document.createElement('div');
+    div.className = 'answer-opt' + (userAnswers[currentQ] === i ? ' selected' : '');
+    div.innerHTML = '<div class="answer-circle">' + labels[i] + '</div>' + opt;
+    div.onclick = (function(idx) { return function() { selectAnswer(idx); }; })(i);
+    optsDiv.appendChild(div);
+  });
+  var dotsDiv = document.getElementById('progress-dots');
+  dotsDiv.innerHTML = '';
+  for (var i = 0; i < 12; i++) {
+    var d = document.createElement('div');
+    d.className = 'pdot ' + (i < currentQ ? 'done' : i === currentQ ? 'current' : 'todo');
+    dotsDiv.appendChild(d);
+  }
+  var prevBtn = document.getElementById('btn-prev');
+  prevBtn.disabled = currentQ === 0;
+  prevBtn.style.opacity = currentQ === 0 ? '0.4' : '1';
+  prevBtn.style.pointerEvents = currentQ === 0 ? 'none' : 'auto';
+  document.getElementById('btn-next').textContent = currentQ === 11 ? 'Yakunlash ✓' : 'Keyingi →';
+}
+
+function selectAnswer(i) {
+  userAnswers[currentQ] = i;
+  renderQuestion();
+  var answered = userAnswers.filter(function(a) { return a !== -1; }).length;
+  if (answered > 0) {
+    var correct = userAnswers.filter(function(a, idx) { return a !== -1 && a === questions[idx].correct; }).length;
+    var score = Math.round(correct / answered * 100);
+    document.getElementById('live-score').innerHTML = score + '<span style="font-size:32px;color:var(--w45);font-weight:400">%</span>';
+  }
+}
+
+function nextQuestion() {
+  if (currentQ < 11) { currentQ++; renderQuestion(); }
+  else {
+    var correct = userAnswers.filter(function(a, idx) { return a === questions[idx].correct; }).length;
+    var score = Math.round(correct / 12 * 100);
+    stopCountdown();
+    showToast('Test yakunlandi! Natijangiz: ' + score + '% 🎉', 'success');
+    setTimeout(function() { showToast('Skill Badge tayyorlanmoqda...', 'info'); }, 2000);
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+// ─── 6. COUNTDOWN TIMER ───────────────────────────────────────────
+var timerSeconds = 272;
+var timerInterval = null;
+
+function startCountdown() {
+  if (timerInterval) return;
+  timerInterval = setInterval(function() {
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval); timerInterval = null;
+      var el = document.getElementById('countdown-display');
+      if (el) { el.textContent = '⏱ 0:00 — Vaqt tugadi!'; el.style.color = 'var(--red)'; }
+      showToast('Vaqt tugadi! Test avtomatik yakunlandi.', 'error');
+      return;
+    }
+    timerSeconds--;
+    var m = Math.floor(timerSeconds / 60);
+    var s = timerSeconds % 60;
+    var el = document.getElementById('countdown-display');
+    if (el) {
+      el.textContent = '⏱ ' + m + ':' + (s < 10 ? '0' : '') + s + ' qoldi';
+      el.style.color = timerSeconds <= 15 ? 'var(--red)' : timerSeconds <= 60 ? 'var(--gold)' : 'var(--teal)';
+    }
+  }, 1000);
+}
+
+function stopCountdown() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+}
+
+// ─── 7. TOAST NOTIFICATIONS ───────────────────────────────────────
+var toastIcons = { success: '✓', warning: '⚠', error: '✕', info: 'ℹ' };
+
+function showToast(message, type) {
+  type = type || 'success';
+  var container = document.getElementById('toast-container');
+  var toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.innerHTML = '<span class="toast-icon">' + toastIcons[type] + '</span><span class="toast-msg">' + message + '</span>';
+  container.appendChild(toast);
+  setTimeout(function() {
+    toast.classList.add('hiding');
+    setTimeout(function() { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 300);
+  }, 3000);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────
+renderQuestion();
+</script>
+</body>
+</html>
